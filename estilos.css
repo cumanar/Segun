@@ -233,32 +233,6 @@ section p {
       transition: all 1s ease;
     }
 
-/* ======== Footer ======== */
-footer {
-  width: 45%;
-  margin: auto;
-  text-align: center;
-  padding: 20px;
-  color: #151515;
-  font-size: 14px;
-}
-
-footer a {
-  color: #e1e9ed;
-  text-decoration: none;
-}
-
-footer p {
-  margin: 0;
-  padding: 9px;
-  border-radius: 5px;
-  box-shadow: 8px 6px 12px rgba(17, 16, 28, 0.988);
-}
-
-footer p:hover {
-  background-color: #b9bece;
-  color: #010714;
-}
 
  h2 {
       margin-bottom: 10px;
@@ -309,68 +283,3 @@ footer p:hover {
       justify-content: center;
       margin: auto;
     }
-
-/*Tabla de estudiantes*/
-
- table {
-      border-collapse: collapse;
-      width: 100%;
-      margin-top: 20px;
-    }
-    th, td {
-      border: 1px solid #13e6bf;
-      padding: 10px;
-      text-align: left;
-    }
-    form input  {
-      margin-top: 5px;
-      display: block;
-      width: 50%;
-      margin: 10px auto;
-      padding: 8px;
-    }
-
-    form button {
-      background-color: #485754;
-      
-      color: rgb(226, 224, 224);
-      margin: 10px auto;
-      border: none;
-      padding: 10px 15px;
-      cursor: pointer;
-      margin-top: 10px;
-    }
-
-    /*Tabla de profesores*/
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      margin-top: 20px;
-    }
-    th, td {
-      border: 1px solid #333;
-      padding: 8px;
-      text-align: left;
-    }
-    .btn-detalle {
-      padding: 5px 10px;
-      background-color: #007BFF;
-      color: rgb(236, 227, 227);
-      border: none;
-      cursor: pointer;
-      border-radius: 4px;
-    }
-    .btn-detalle:hover {
-      background-color: #0056b3;
-    }
-    
-    .fila-detalle {
-      display: none;
-      background-color: #f9f9f9;
-    }
-
-    .fila-detalle td {
-      padding: 10px;
-    }
-/* ======== Estilos para el botón de detalles ======== */
- 

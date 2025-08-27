@@ -1,107 +1,81 @@
-
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panel de Estudiante</title>
+  <title>Panel de Estudiantes</title>
   <link rel="stylesheet" href="estilos.css" />
 </head>
 <body>
-  <header>
-    <h1>UNIVERSIDAD CENTRAL</h1>
-  </header>
 
- <nav class="navbar">
-    <ul>
-      <li><a href="index.php">Inicio</a></li>
-      <li><a href="registro.php">Registro</a></li>
-      <li><a href="profesor.php">Profesor</a></li>
-      <li><a href="estudiante.php">Estudiante</a></li>
-      <li><a href="cursos.php">Cursos</a></li>
-      <li><a href="calendario.php">Calendario</a></li>
-    </ul>
-  </nav>
-    <section id="tabla-estudiantes">
-      <h3>Listado de Estudiantes</h3>
-      <table id="tabla">
-        <thead>
-          <tr>
-            <th>Nombre</th>
-            <th>Apellido</th>
-            <th>Correo</th>
-            <th>Código</th>
-          </tr>
-        </thead>
-        <tbody id="tabla-body">
-          <tr>
-            <td>Juan</td>
-            <td>Pérez</td>
-            <td>juan.perez@uc.ac.cr</td>
-            <td>2085</td>
-          </tr>
-          <tr>
-            <td>Maria</td>
-            <td>López</td>
-            <td>maria.lopez@uc.ac.cr</td>
-            <td>2025</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
+<header>
+  <h1>UNIVERSIDAD CENTRAL</h1>
+</header>
 
-    <section id="agregar-estudiante">
-      <h3>Agregar Nuevo Estudiante</h3>
-      <form id="form-estudiante">
-        <label for="nombre">Nombre:</label>
-        <input type="text" id="nombre" required>
+<!-- Menú de navegación con enlaces a otras secciones -->
+<nav class="navbar">
+  <ul>
+    <li><a href="index.php">Inicio</a></li>
+    <li><a href="registro.php">Registro</a></li>
+    <li><a href="profesor.php">Profesor</a></li>
+    <li><a href="estudiante.php">Estudiante</a></li>
+    <li><a href="cursos.php">Cursos</a></li>
+    <li><a href="calendario.php">Calendario</a></li>
+  </ul>
+</nav>
 
-        <label for="apellido">Apellido:</label>
-        <input type="text" id="apellido" required>
+<!-- Sección que contiene la tabla de estudiantes -->
+<section id="tabla-estudiantes">
+  <h3>Listado de Estudiantes</h3>
+  <!-- Botón para mostrar/ocultar el formulario de agregar estudiante -->
+  <button id="btn-mostrar-form">Agregar Estudiante</button>
 
-        <label for="correo">Correo:</label>
-        <input type="email" id="correo" required>
+  <!-- Tabla que mostrará los estudiantes -->
+  <table id="tablaEstudiantes">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Aquí se cargarán los estudiantes desde Supabase mediante JavaScript -->
+    </tbody>
+  </table>
+</section>
 
-        <label for="codigo">Código:</label>
-        <input type="text" id="codigo" required>
+<!-- Sección del formulario para agregar un nuevo estudiante -->
+<section id="agregar-estudiante">
+  <h3>Agregar Nuevo Estudiante</h3>
+  <form id="form-estudiante">
+    <label for="nombre">Nombre:</label>
+    <input type="text" id="nombre" required><br>
 
-        <button type="submit">Agregar Estudiante</button>
-      </form>
-    </section>
-  </main>
+    <label for="apellido">Apellido:</label>
+    <input type="text" id="apellido" required><br>
 
-  <footer>
-    <p>&copy; 2025 Universidad Central</p>
-    <p>Correo: <a href="mailto:info@uc.ac.cr">info@uc.ac.cr</a></p>
-  </footer>
+    <label for="correo">Correo:</label>
+    <input type="email" id="correo" required><br>
 
-  <!-- JavaScript para agregar estudiantes -->
-  <script>
-    document.getElementById("form-estudiante").addEventListener("submit", function(event) {
-      event.preventDefault(); // Evita recargar la página
+    <label for="codigo">Código:</label>
+    <input type="text" id="codigo" required><br><br>
 
-      // Obtener los valores del formulario
-      const nombre = document.getElementById("nombre").value;
-      const apellido = document.getElementById("apellido").value;
-      const correo = document.getElementById("correo").value;
-      const codigo = document.getElementById("codigo").value;
+    <!-- Botón para enviar el formulario -->
+    <button type="submit">Agregar Estudiante</button>
+  </form>
+</section>
 
-      // Crear una nueva fila
-      const nuevaFila = document.createElement("tr");
-      nuevaFila.innerHTML = `
-        <td>${nombre}</td>
-        <td>${apellido}</td>
-        <td>${correo}</td>
-        <td>${codigo}</td>
-      `;
+<!-- Pie de página con copyright -->
+<footer class="text-center mt-5 mb-3 text-muted">
+  <p>&copy; 2025 Universidad Central</p>
+</footer>
 
-      // Agregar la fila a la tabla
-      document.getElementById("tabla-body").appendChild(nuevaFila);
+<!-- Carga la librería oficial de Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.44.4/dist/umd/supabase.min.js"></script>
 
-      // Limpiar el formulario
-      this.reset();
-    });
-  </script>
+<!-- Archivo externo JavaScript que controla la lógica de estudiantes -->
+<script src="estudiante.js"></script>
 </body>
 </html>
